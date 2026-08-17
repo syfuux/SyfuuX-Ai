@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SyfuuX — Trading Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0d10;
+  --card:#12151a;
+  --card2:#0f1216;
+  --line:rgba(255,255,255,.075);
+  --text:#f2f0eb;
+  --muted:#8d929a;
+  --soft:#656b75;
+  --accent:#c8ae7d;
+  --green:#49b887;
+  --red:#d86f78;
+  --amber:#c8ae7d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0 auto;
+  max-width:480px;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit}
+.password-screen{
+  min-height:100vh;
+  padding:110px 24px 30px;
+  text-align:center;
+}
+.brand{
+  font-size:34px;
+  font-weight:700;
+  letter-spacing:-1.4px;
+}
+.brand span{color:var(--accent)}
+.eyebrow{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+.login-card{
+  width:min(360px,92vw);
+  margin:34px auto 0;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,var(--card),var(--card2));
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+  text-align:left;
+}
+.label{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+input[type=password]{
+  width:100%;
+  height:46px;
+  padding:0 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  outline:none;
+  color:var(--text);
+  background:#0c0f13;
+}
+input[type=password]:focus{border-color:rgba(200,174,125,.55)}
+.primary{
+  width:100%;
+  height:45px;
+  margin-top:12px;
+  border:0;
+  border-radius:11px;
+  background:var(--accent);
+  color:#17140e;
+  font-weight:700;
+  cursor:pointer;
+}
+.main{
+  display:none;
+  padding:22px 16px 40px;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+.brand-small{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+.status{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+}
+.heading{
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:-.9px;
+}
+.subheading{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+.upload{
+  margin:22px 0 14px;
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--card);
+}
+.section-title{
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.section-sub{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+}
+.file-label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:44px;
+  margin-top:15px;
+  border:1px dashed rgba(200,174,125,.32);
+  border-radius:11px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.file-label input{display:none}
+.result{
+  display:none;
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--card);
+}
+.result-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 16px;
+  border-bottom:1px solid var(--line);
+}
+.result-title{
+  font-size:12px;
+  font-weight:700;
+}
+.result-state{
+  color:var(--muted);
+  font-size:9px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+#uploadedImage{
+  display:block;
+  width:100%;
+  max-height:330px;
+  object-fit:contain;
+  background:#080a0d;
+}
+.analysis{
+  padding:16px;
+}
+.analysis-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.045);
+}
+.analysis-row:last-child{border-bottom:0}
+.k{
+  color:var(--muted);
+  font-size:10px;
+}
+.v{
+  font-size:11px;
+  font-weight:600;
+  text-align:right;
+}
+.signal-card{
+  margin-top:10px;
+  padding:18px;
+  border-radius:14px;
+  background:#0d1014;
+  border:1px solid var(--line);
+  text-align:center;
+}
+.signal{
+  font-size:25px;
+  font-weight:700;
+  letter-spacing:-.7px;
+}
+.buy{color:var(--green)}
+.sell{color:var(--red)}
+.nosignal{color:var(--amber)}
+.confidence{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:11px;
+}
+.bar{
+  height:4px;
+  margin:13px 0 8px;
+  border-radius:10px;
+  background:#1b2027;
+  overflow:hidden;
+}
+.bar span{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:10px;
+  background:var(--accent);
+  transition:width .7s ease;
+}
+.note{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.55;
+  margin-top:11px;
+}
+.loading{
+  padding:18px;
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+}
+.error{
+  color:var(--red);
+  font-size:11px;
+  margin-top:10px;
+}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<section class="password-screen" id="passwordScreen">
+  <div class="brand">Syfuu<span>X</span></div>
+  <div class="eyebrow">Private trading analysis</div>
+
+  <div class="login-card">
+    <div class="label">PASSWORD</div>
+    <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="off">
+    <button class="primary" onclick="checkPassword()">Continue</button>
+  </div>
+</section>
+
+<main class="main" id="mainContent">
+  <div class="topbar">
+    <div class="brand-small">Syfuu<span style="color:var(--accent)">X</span></div>
+    <div class="status"><span class="dot"></span>READY</div>
+  </div>
+
+  <div class="heading">Chart Analysis</div>
+  <div class="subheading">Upload a chart screenshot to evaluate the visible candle structure.</div>
+
+  <section class="upload">
+    <div class="section-title">Analyse market structure</div>
+    <div class="section-sub">The app will return BUY, SELL, or NO SIGNAL when the visible setup is not strong enough.</div>
+
+    <label class="file-label">
+      ＋ Choose chart screenshot
+      <input type="file" accept="image/*" onchange="handleUpload(event)">
+    </label>
+    <div id="uploadError" class="error"></div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="result-head">
+      <div class="result-title">Latest Analysis</div>
+      <div class="result-state" id="resultState">ANALYSING</div>
+    </div>
+
+    <img id="uploadedImage" alt="Uploaded chart">
+
+    <div class="analysis">
+      <div class="analysis-row">
+        <span class="k">Detected direction</span>
+        <span class="v" id="direction">—</span>
+      </div>
+      <div class="analysis-row">
+        <span class="k">Candle structure</span>
+        <span class="v" id="structure">—</span>
+      </div>
+      <div class="analysis-row">
+        <span class="k">Signal strength</span>
+        <span class="v" id="strength">—</span>
+      </div>
+
+      <div class="signal-card">
+        <div class="signal" id="signal">ANALYSING</div>
+        <div class="confidence" id="confidence">Reading chart...</div>
+        <div class="bar"><span id="confidenceBar"></span></div>
+        <div class="note" id="note">Please wait while the visible chart structure is evaluated.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function checkPassword(){
+  const password=document.getElementById("passwordInput").value;
+  if(password==="syfuuxyz"){
+    document.getElementById("passwordScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+  }else{
+    alert("Wrong password!");
+  }
+}
+
+document.getElementById("passwordInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") checkPassword();
+});
+
+/*
+  IMPORTANT:
+  This browser-only version deliberately does NOT invent a BUY/SELL result
+  from random values. A real candle analysis requires an image-analysis
+  engine/API that can identify candle bodies, wicks, sequence, trend and
+  structure. The UI below is ready for that result.
+*/
+async function handleUpload(event){
+  const file=event.target.files[0];
+  if(!file) return;
+
+  const error=document.getElementById("uploadError");
+  error.textContent="";
+
+  if(!file.type.startsWith("image/")){
+    error.textContent="Please choose a valid chart image.";
+    return;
+  }
+
+  const url=URL.createObjectURL(file);
+  const result=document.getElementById("result");
+  const img=document.getElementById("uploadedImage");
+
+  result.style.display="block";
+  img.src=url;
+
+  setLoading();
+
+  try{
+    /*
+      Replace analyseChart(file) with your actual chart-analysis API.
+      Expected response:
+      {
+        signal: "BUY" | "SELL" | "NO SIGNAL",
+        probability: 0-100,
+        direction: "Bullish" | "Bearish" | "Mixed",
+        structure: "Strong bullish structure",
+        strength: "Strong" | "Moderate" | "Weak",
+        note: "..."
+      }
+    */
+    const analysis=await analyseChart(file);
+    renderAnalysis(analysis);
+  }catch(err){
+    renderAnalysis({
+      signal:"NO SIGNAL",
+      probability:0,
+      direction:"Unknown",
+      structure:"Unable to verify",
+      strength:"Insufficient data",
+      note:"No reliable candle analysis was available. No signal is safer than guessing."
+    });
+  }
+}
+
+function setLoading(){
+  document.getElementById("resultState").textContent="ANALYSING";
+  document.getElementById("direction").textContent="Reading…";
+  document.getElementById("structure").textContent="Reading…";
+  document.getElementById("strength").textContent="—";
+  document.getElementById("signal").textContent="ANALYSING";
+  document.getElementById("signal").className="signal";
+  document.getElementById("confidence").textContent="Evaluating candle structure…";
+  document.getElementById("confidenceBar").style.width="0%";
+  document.getElementById("note").textContent="The result should be based on the visible candle setup, not a random signal.";
+}
+
+function renderAnalysis(a){
+  const signal=(a.signal||"NO SIGNAL").toUpperCase();
+  const probability=Math.max(0,Math.min(100,Number(a.probability)||0));
+
+  document.getElementById("resultState").textContent="COMPLETE";
+  document.getElementById("direction").textContent=a.direction||"—";
+  document.getElementById("structure").textContent=a.structure||"—";
+  document.getElementById("strength").textContent=a.strength||"—";
+
+  const signalEl=document.getElementById("signal");
+  signalEl.textContent=signal;
+
+  if(signal==="BUY") signalEl.className="signal buy";
+  else if(signal==="SELL") signalEl.className="signal sell";
+  else signalEl.className="signal nosignal";
+
+  document.getElementById("confidence").textContent=
+    signal==="NO SIGNAL"
+      ? "No reliable setup"
+      : "Estimated probability " + probability + "%";
+
+  document.getElementById("confidenceBar").style.width=probability+"%";
+  document.getElementById("note").textContent=
+    a.note || "Signal is only shown when the setup passes the confidence threshold.";
+}
+
+/*
+  Safe placeholder:
+  Do not generate fake BUY/SELL signals. Connect this function to a real
+  vision/chart-analysis backend and return the schema described above.
+*/
+async function analyseChart(file){
+  throw new Error("No real chart-analysis engine connected.");
+}
+</script>
+</body>
+</html>
